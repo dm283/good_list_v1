@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  
+  <link rel="stylesheet" href="styles.css">
+
+
+</head>
+
+<body>
+
+  <div class="tableCaption" id="tableCaption01">Users</div>
+
+  <div>
+
+  <section style="float: left; display: flex; gap: 10px; margin-bottom: 10px;">
+
+  <!-- Столбцы -->
+  <section class="ColumnsArea" >
+    <button id="btnShowColumnsOptions" class='btnListHandling'>
+      <img src="assets/columns_icon_black.png" width="20" height="20">
+      <div style="margin-top: 1px;">Столбцы</div>
+    </button>
+    
+    <div id="columnsOptionsArea" class="columnsOptionsArea" tabindex="0"></div>
+  </section>
+
+  <!-- Сортировка -->
+  <section class="sortingArea">
+    <div style="display: flex; gap: 5px;">
+      <button id="btnShowSortingOptions" class='btnListHandling'>
+        <img src="assets/sort_icon_black.png" width="20" height="20">
+        <!-- <div id="sort" style="margin-top: 1px;">Сортировка</div> -->
+        <div id="sortLabel"></div>
+      </button>
+    </div>
+    <div id="sortingOptionsArea" class="sortingOptionsArea" tabindex="0"></div>
+  </section>
+
+
+  <!-- Фильтры -->
+  <section class="filtersArea">
+    <div style="display: flex; gap: 5px;">
+      <button id="btnShowFiltersOptions" class='btnListHandling'>
+        <img src="assets/filter_alt_black.png" width="20" height="20">
+        <div style="margin-top: 1px;">Фильтры</div>
+      </button>
+      <div id='removeAllFilters' class="filterLabel removeAllFiltersLabel">
+        <span id='removeAllfiltersLabelXIcon' class='filterLabelXIcon'>&#x2715;</span>Очистить всё
+      </div>
+      <div id="filtersLabels"></div> 
+    </div>
+    <div id="filtersOptionsArea" class="filtersOptionsArea" tabindex="0"></div>
+  </section>
+
+  </section>
+
+  <section class="paginationArea">
+    <div style="border: 1px solid black; border-radius: 5px; border-color: slategray; padding: 2px;" title="Кол-во элементов страницы">
+      <input id="inputCntElemsPerPage" type="text" >
+      <button id="singleListSelector">max</button>
+    </div>
+    <button class="paginationBtn" id="paginationBtnFirst" title="первая">&#9664;</button>
+    <button class="paginationBtn" id="paginationBtnPrev" title="предыдущая">&#9666;</button>
+    <div id="paginationText">1-3 из 10</div>
+    <button class="paginationBtn" id="paginationBtnNext" title="следующая">&#9656;</button>
+    <button class="paginationBtn" id="paginationBtnLast" title="последняя">&#9654;</button>    
+  </section>
+
+</div>
+
+<div style='clear: both;'>
+  <hr style="color: lightgray">
+  <table id='listTable'></table>
+</div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="resizeColumnsScript.js"></script>
+
+</body>
+
+</html>
