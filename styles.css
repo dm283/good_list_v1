@@ -9,7 +9,13 @@ table, th, td {
 
 }
 
-th, td {
+th {
+  padding-inline: 1rem;
+  padding-block: 2.2px;
+  /* padding-block: 5px; */
+}
+
+td {
   padding-inline: 1rem;
   padding-block: 5px;
 }
@@ -64,18 +70,23 @@ button {
 }
 
 .thCellArrow {
-  padding-top: 0px;
-  width: 15px;
+  padding-top: 3px;
+  width: 19px;
   cursor: pointer;
   background-color: #D8BFD8;
   color: white;
 }
 
 .thCellFilter {
-  width: 15px;
+  padding-top: 3px;
+  width: 19px;
   cursor: pointer;
   background-color: #AFEEEE;
   color: white;
+}
+
+.thCellFieldName {
+  margin-top: 3px;
 }
 
 .filterInput {

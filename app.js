@@ -396,7 +396,8 @@ function createTableHead(tableId, data) {
         `<div class>
         <input class="filterInput" type="text" id="filterInput_${k}" name="filterInput_${k}" placeholder="введите значение ${k}..">
         </div>` +
-        `<div>${k}</div>` + '<span class="resizer"></span>' + '</div>');
+        `<div class='thCellFieldName'>${k}</div>` + 
+        '<span class="resizer"></span>' + '</div>');
     tr.appendChild(th);
   }
   thead.appendChild(tr);

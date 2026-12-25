@@ -1,0 +1,270 @@
+body {
+  font-family: Helvetica;
+}
+
+table, th, td {
+  font-size: small;
+  border: 1px solid slategray;
+  border-collapse: collapse;
+
+}
+
+th, td {
+  padding-inline: 1rem;
+  padding-block: 5px;
+}
+
+/* table {
+  width: 100%;
+  table-layout: fixed;
+} */
+
+th {
+  position: relative;
+}
+
+
+.resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+/* .resizer:hover {
+  background: #999;
+} */
+
+
+button {
+  cursor: pointer;
+  /* background-color: #E0FFFF; */
+}
+
+.btnListHandling {
+  display: flex; 
+  gap: 7px; 
+  font-weight: normal;
+}
+
+#listTable {
+  margin-top: 10px;
+}
+
+.tableCaption {
+  margin-bottom: 7px;
+}
+
+.thCell {
+  display: flex;
+  gap: 5px; 
+}
+
+.thCellArrow {
+  padding-top: 0px;
+  width: 15px;
+  cursor: pointer;
+  background-color: #D8BFD8;
+  color: white;
+}
+
+.thCellFilter {
+  width: 15px;
+  cursor: pointer;
+  background-color: #AFEEEE;
+  color: white;
+}
+
+.filterInput {
+  position: absolute;
+  z-index: 1;
+  display: none;
+}
+
+.paginationArea {
+  float: right;
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+#paginationText {
+  font-size: 15px;
+  margin-top: 5px;
+}
+
+.paginationBtn {
+  width: 26px;
+}
+
+#filtersLabels {
+  display: flex;
+  gap: 5px;
+}
+
+.filterLabel {
+  border: 1px solid slategray;
+  border-radius: 5px;
+  width:fit-content;
+  font-size: small;
+  padding-top: 2px;
+  padding-bottom: 4px;
+  padding-inline: 7px;
+}
+
+.removeAllFiltersLabel {
+  background-color: #FFC0CB;
+  display: none;
+}
+
+.filterLabelXIcon {
+  margin-right: 8px;
+  color: red;
+  cursor: pointer;
+}
+
+.sortingOptionsArea {
+  position: absolute;
+  z-index: 1;
+  background-color: white;
+  border: 1px solid slategray; 
+  border-radius: 5px; 
+  width: fit-content;
+  margin-top: 3px;
+  padding-block: 5px; 
+  padding-inline: 5px; 
+  font-size: small; 
+  font-weight: bold;
+  display: none;
+}
+
+#sortLabel {
+  display: flex;
+  gap: 3px;
+}
+
+.sortLabelName {
+  color: black;
+  margin-right: 5px;
+}
+
+.sortLabelArrow {
+  border-left: 1px solid black;
+  border-right: 1px solid black;
+  width: 2rem;
+  height: 18px;
+  padding-top: 2px;
+  /* color: blue; */
+  text-align: center;
+}
+
+/* .sortLabelArrow:hover {
+  color: white;
+} */
+
+.sortXIcon {
+  width: 18px;
+  color: red;
+  font-size: 10px;
+  font-weight: bold;
+  padding-top: 3px;
+  cursor: pointer;
+}
+
+.sortXIcon:hover {
+  color: white;
+}
+
+.sortingOption {
+  border: 1px solid white;
+  border-radius: 5px;
+  padding-block: 2px;
+  padding-left: 5px;
+  padding-right: 3px;
+  display: flex;
+  gap: 5px;
+  margin-bottom: 3px;
+  cursor: pointer;
+}
+
+.sortingOption:hover {
+  background-color: slategray;
+}
+
+.sortingOptionTitle {
+  width: 100px;
+  margin-top: 3px;
+}
+
+.sortingOptionArrow {
+  border-radius: 5px;
+  width: 20px;
+  height: 20px;
+  text-align: center;
+  padding-top: 2px;
+  color: white;
+}
+
+.filtersOptionsArea {
+  position: absolute;
+  z-index: 1;
+  background-color: white;
+  border: 1px solid slategray; 
+  border-radius: 5px; 
+  width: fit-content;
+  margin-top: 3px;
+  padding-block: 5px; 
+  padding-inline: 5px; 
+  font-size: small; 
+  font-weight: bold;
+  display: none;
+}
+
+.filtersOption {
+  border: 1px solid white;
+  border-radius: 5px;
+  padding-block: 2px;
+  padding-left: 5px;
+  padding-right: 3px;
+  display: flex;
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+.filtersOptionTitle {
+  width: 100px;
+  margin-top: 3px;
+}
+
+.columnsOptionsArea {
+  position: absolute;
+  z-index: 1;
+  background-color: white;
+  border: 1px solid slategray; 
+  border-radius: 5px; 
+  width: fit-content;
+  margin-top: 3px;
+  padding-block: 5px; 
+  padding-inline: 5px; 
+  font-size: small; 
+  font-weight: bold;
+  display: none;
+}
+
+.columnsOption {
+  border: 1px solid white;
+  border-radius: 5px;
+  padding-block: 2px;
+  padding-right: 3px;
+  display: flex;
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+.columnsOptionTitle {
+  width: 100px;
+  margin-top: 3px;
+}
