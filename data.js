@@ -1,5 +1,5 @@
 const initialData = [
-  {id: 1, name: 'Дмитрий', role: 'admin', isActive: true,},
+  {id: 1, name: 'Джон', role: 'admin', isActive: true,},
   {id: 2, name: 'Юлия', role: 'designer', isActive: true,},
   {id: 3, name: 'Сергей', role: 'coder', isActive: true,},
   {id: 4, name: 'Ольга', role: 'coder', isActive: true,},

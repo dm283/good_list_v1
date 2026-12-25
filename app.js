@@ -1,15 +1,12 @@
 // данные initialData поступают сюда из модуля data.js (импортируются как скрипт в корневом файле list01.html)
 
-const DOUBLE_ARROW = '&#8645;';
-// const UP_ARROW = '&#8657;';
-const UP_ARROW = '<img src="assets/arrow_up_white.png" width="15" height="15">';
-const UP_ARROW_BLUE = '<img src="assets/arrow_up_blue.png" width="15" height="15">';
-const DOWN_ARROW = '<img src="assets/arrow_down_white.png" width="15" height="15">';
-const DOWN_ARROW_BLUE = '<img src="assets/arrow_down_blue.png" width="15" height="15">';
-// const DOWN_ARROW = '&#8659;';
-// const FILTER_ICON = '&#9783;';
-const SORT_ICON = '<img src="assets/sort_icon_white.png" width="15" height="15">'
-const FILTER_ICON = '<img src="assets/filter_alt_white.png" width="15" height="15">';
+// const DOUBLE_ARROW = '&#8645;';
+const UP_ARROW = '<img src="assets/arrow_up_white.png" width="15" height="15" draggable=false>';
+const UP_ARROW_BLUE = '<img src="assets/arrow_up_blue.png" width="15" height="15" draggable=false>';
+const DOWN_ARROW = '<img src="assets/arrow_down_white.png" width="15" height="15" draggable=false>';
+const DOWN_ARROW_BLUE = '<img src="assets/arrow_down_blue.png" width="15" height="15" draggable=false>';
+const SORT_ICON = '<img src="assets/sort_icon_white.png" width="15" height="15" draggable=false>'
+const FILTER_ICON = '<img src="assets/filter_alt_white.png" width="15" height="15" draggable=false>';
 
 
 let isShowFilterInput = {};                                     // показывать ли поле ввода значения фильтра для столбца таблицы    ключи: поля таблицы, значения: true/false
@@ -387,17 +384,27 @@ function createTableHead(tableId, data) {
   // for (const k in data[0]) {
   for (const k of initialDataFields) {
 
-    if (fieldsRenderInfoDict[k] == false) { continue };
+    // if (fieldsRenderInfoDict[k] == false) { continue };
 
     const th = document.createElement('th');
-    th.innerHTML = ('<div class="thCell">' + 
+    th.innerHTML = (
+      `<div id="thItem_${k}" class="thCell">` + 
         `<div id="sortIcon_${k}" class="thCellArrow">${SORT_ICON}</div>` +
         `<div id="filterIcon_${k}" class="thCellFilter">${FILTER_ICON}</div>` +
         `<div class>
-        <input class="filterInput" type="text" id="filterInput_${k}" name="filterInput_${k}" placeholder="введите значение ${k}..">
+          <input class="filterInput" type="text" id="filterInput_${k}" name="filterInput_${k}" placeholder="введите значение ${k}..">
         </div>` +
         `<div class='thCellFieldName'>${k}</div>` + 
-        '<span class="resizer"></span>' + '</div>');
+        // '<span class="resizer"></span>' + 
+      '</div>' +
+      '<span class="resizer"></span>'
+    );
+    
+    if (fieldsRenderInfoDict[k] == false) { th.style = 'display: none;' };
+    th.id = `th_${k}`;
+    th.ondrop = drop_handler;
+    th.ondragover = dragover_handler;
+    
     tr.appendChild(th);
   }
   thead.appendChild(tr);
@@ -406,6 +413,11 @@ function createTableHead(tableId, data) {
   for (const field of initialDataFields) {
 
     if (fieldsRenderInfoDict[field] == false) { continue };
+
+    el = document.querySelector(`#thItem_${field}`);
+    el.draggable = true;
+    el.ondragstart = dragstart_handler;
+    groundsItems["th_" + field] = el.id;
 
     HTMLSortIconDict[field] = document.querySelector(`#sortIcon_${field}`);
     HTMLSortIconDict[field].addEventListener("click", () => { addSorting(tableId, field, withRemoveSorting=true); });
