@@ -15,7 +15,7 @@ const HTMLFilterIconDict = {};                                  // querySelector
 const HTMLFilterInputDict = {};                                 // querySelectors для inputs значений фильтров полей таблицы (ключи - поля таблицы)
 const filtersDict = {};                                         // набор фильтров списка  ключи: поля таблицы, значение: введенная строка в input
 const sortedByDict = {}                                         // параметры сортировки  field: поле таблицы, direction: asc/desc 
-const initialDataFields = Object.keys(initialData[0]);          // массив названий всех полей таблицы
+// const initialDataFields = Object.keys(initialData[0]);          // массив названий всех полей таблицы
 const fieldsRenderInfoDict = Object.fromEntries( initialDataFields.map((value) => [value, true]) ); // ключи: поля таблицы, значения: true/false - отображение/скрытие столбцов
 
 let elemsPerPage = 10;                                         // кол-во строк на странице
@@ -84,6 +84,7 @@ HTMLbtnShowFiltersOptions.addEventListener('click', () => showFiltersOptionsArea
 
 
 const HTMLcolumnsOptionsArea = document.getElementById('columnsOptionsArea');
+HTMLcolumnsOptionsArea.addEventListener("keydown", (event) => { if (event.key === 'Escape') { showColumnsOptionsArea(); } });
 let isShowColumnsOptionsArea;
 const HTMLcolumnsOptionDict = {};
 const HTMLcolumnsOptionCheckboxDict = {};
@@ -284,8 +285,7 @@ function addSorting(tableId, key, withRemoveSorting=false) {
   }
 
   sortedByDict['field'] = key;
-  HTMLSortIconDict[key].innerHTML = sortedByDict['direction'] == 'asc' ? UP_ARROW : DOWN_ARROW;
-  HTMLSortIconDict[key].style = 'background-color: red;'
+  setTheadSortIconStyle();
 
   HTMLsortingOptionArrowsDict[key].innerHTML = sortedByDict['direction'] == 'asc' ? UP_ARROW : DOWN_ARROW;
   HTMLsortingOptionArrowsDict[key].style = 'background-color: #F08080;'
@@ -355,20 +355,55 @@ function createTableBody(tableId, data) {
   // render list table
   for (const [index, elem] of dataForRender.entries()) {
     const tr = document.createElement('tr');
-    for (const [k, v] of Object.entries(elem)) {
 
-      if (fieldsRenderInfoDict[k] == false) { continue };
+    // for (const [k, v] of Object.entries(elem)) {
 
+    //   if (fieldsRenderInfoDict[k] == false) { continue };
+
+    //   const td = document.createElement('td');
+    //   td.innerHTML = v;
+    //   tr.appendChild(td);  
+    // }
+
+    for (const field of initialDataFields) {
       const td = document.createElement('td');
-      td.innerHTML = v;
+      td.innerHTML = elem[field];
+      if (fieldsRenderInfoDict[field] == false) { td.style = 'display: none;' };
       tr.appendChild(td);  
     }
-    tbody.appendChild(tr);
+
     tr.id = `tableRow_${index}`;
     tr.addEventListener('click', () => { console.log(elem) });
+    tbody.appendChild(tr);
   }
+
   table.appendChild(tbody); 
 }
+
+
+function setTheadSortIconStyle() {
+  // устанавливает стиль иконки сортировки в шапке таблицы (после перемещения столбцов нужно)
+  HTMLSortIconDict[sortedByDict.field].innerHTML = sortedByDict['direction'] == 'asc' ? UP_ARROW : DOWN_ARROW;
+  HTMLSortIconDict[sortedByDict.field].style = 'background-color: red;'
+}
+
+
+function setTheadFiltersIconsStyle() {
+  // устанавливает стили иконок фильтров в шапке таблицы (после перемещения столбцов нужно)
+  for (let field in filtersDict) { HTMLFilterIconDict[field].style = 'background-color: red;'; }
+}
+
+
+function drop_handler_app(ev) {
+  // обработчик перетаскивания столбца
+  drop_handler(ev);
+  createTableHead('listTable', data = initialData.slice());
+  if (sortedByDict['field']) { setTheadSortIconStyle() };
+  setTheadFiltersIconsStyle();
+  createTableBody('listTable', data = initialData.slice());
+  createColumnsOptions('listTable');
+}
+
 
 
 function createTableHead(tableId, data) {
@@ -402,8 +437,11 @@ function createTableHead(tableId, data) {
     
     if (fieldsRenderInfoDict[k] == false) { th.style = 'display: none;' };
     th.id = `th_${k}`;
-    th.ondrop = drop_handler;
+    th.ondrop = drop_handler_app;
     th.ondragover = dragover_handler;
+
+    // add icons
+
     
     tr.appendChild(th);
   }
@@ -417,7 +455,7 @@ function createTableHead(tableId, data) {
     el = document.querySelector(`#thItem_${field}`);
     el.draggable = true;
     el.ondragstart = dragstart_handler;
-    groundsItems["th_" + field] = el.id;
+    // groundsItems["th_" + field] = el.id;
 
     HTMLSortIconDict[field] = document.querySelector(`#sortIcon_${field}`);
     HTMLSortIconDict[field].addEventListener("click", () => { addSorting(tableId, field, withRemoveSorting=true); });
@@ -506,12 +544,19 @@ function columnsOrdering (event, tableId, field) {
   //
   fieldsRenderInfoDict[field] = event.target.checked;
   createTableHead('listTable', data = initialData.slice());
+  if (sortedByDict['field']) { setTheadSortIconStyle() };
+  setTheadFiltersIconsStyle();
   createTableBody('listTable', data = initialData.slice());
 }
 
 
-function createColumnsOptions (tableId) {
+function createColumnsOptions(tableId) {
   //
+  if (HTMLcolumnsOptionsArea.childElementCount > 0) {
+    console.log('Has child elements');
+    HTMLcolumnsOptionsArea.replaceChildren();
+  }
+
   for (const field of initialDataFields) {
     HTMLcolumnsOptionDict[field] = document.createElement('div');
     HTMLcolumnsOptionDict[field].id = `columnsOption_${field}`
@@ -525,7 +570,7 @@ function createColumnsOptions (tableId) {
     HTMLcolumnsOptionCheckboxDict[field].type = 'checkbox';
     HTMLcolumnsOptionCheckboxDict[field].id = `columnOptionCheckbox_${field}`
     HTMLcolumnsOptionCheckboxDict[field].name = `columnOptionCheckbox_${field}`
-    HTMLcolumnsOptionCheckboxDict[field].checked = true;
+    HTMLcolumnsOptionCheckboxDict[field].checked = fieldsRenderInfoDict[field];
     HTMLcolumnsOptionCheckboxDict[field].addEventListener("input", (event) => { columnsOrdering(event, tableId, field); });
 
     HTMLcolumnsOptionDict[field].append(HTMLcolumnsOptionCheckboxDict[field], childTitle);
