@@ -1,28 +1,35 @@
-const minWidth = 60;
-const difference = 30; // настраиваемое значение (в зависимости от содержимого th)
+const thWidthDict = {};
 
-document.querySelectorAll("#listTable th").forEach(th => {
-  const handle = th.querySelector(".resizer");
-  let startX, startWidth;
+function createResizers() {
+  //
+  const minWidth = 60;
+  const difference = 30; // настраиваемое значение (в зависимости от содержимого th)
 
-  handle.addEventListener("pointerdown", event => {
-    startX = event.clientX;
-    startWidth = th.getBoundingClientRect().width;
-    handle.setPointerCapture(event.pointerId);
+  document.querySelectorAll("#listTable th").forEach(th => {
+    const handle = th.querySelector(".resizer");
+    let startX, startWidth;
 
-    const move = e => {
-      const width = Math.max(minWidth, startWidth + e.clientX - startX) - difference;
-      th.style.width = `${width}px`;
-    };
+    handle.addEventListener("pointerdown", event => {
+      startX = event.clientX;
+      startWidth = th.getBoundingClientRect().width;
+      handle.setPointerCapture(event.pointerId);
 
-    const stop = () => {
-      handle.removeEventListener("pointermove", move);
-      handle.removeEventListener("pointerup", stop);
-      handle.removeEventListener("pointercancel", stop);
-    };
+      const move = e => {
+        const width = Math.max(minWidth, startWidth + e.clientX - startX) - difference;
+        th.style.width = `${width}px`;
+        thWidthDict[th.id] = `${width}px`;
+      };
 
-    handle.addEventListener("pointermove", move);
-    handle.addEventListener("pointerup", stop);
-    handle.addEventListener("pointercancel", stop);
+      const stop = () => {
+        handle.removeEventListener("pointermove", move);
+        handle.removeEventListener("pointerup", stop);
+        handle.removeEventListener("pointercancel", stop);
+      };
+
+      handle.addEventListener("pointermove", move);
+      handle.addEventListener("pointerup", stop);
+      handle.addEventListener("pointercancel", stop);
+    });
   });
-});
+
+};

@@ -437,11 +437,9 @@ function createTableHead(tableId, data) {
     
     if (fieldsRenderInfoDict[k] == false) { th.style = 'display: none;' };
     th.id = `th_${k}`;
+    th.style.width = thWidthDict[th.id];
     th.ondrop = drop_handler_app;
     th.ondragover = dragover_handler;
-
-    // add icons
-
     
     tr.appendChild(th);
   }
@@ -469,6 +467,8 @@ function createTableHead(tableId, data) {
     HTMLFilterIconDict[field] = document.querySelector(`#filterIcon_${field}`);
     HTMLFilterIconDict[field].addEventListener("click", () => { showHandlingFilterInput(field); });
   }
+
+  createResizers();
 }
 
 
@@ -552,10 +552,7 @@ function columnsOrdering (event, tableId, field) {
 
 function createColumnsOptions(tableId) {
   //
-  if (HTMLcolumnsOptionsArea.childElementCount > 0) {
-    console.log('Has child elements');
-    HTMLcolumnsOptionsArea.replaceChildren();
-  }
+  if (HTMLcolumnsOptionsArea.childElementCount > 0) { HTMLcolumnsOptionsArea.replaceChildren(); }
 
   for (const field of initialDataFields) {
     HTMLcolumnsOptionDict[field] = document.createElement('div');
